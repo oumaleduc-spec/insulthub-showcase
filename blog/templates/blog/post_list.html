@@ -1,0 +1,70 @@
+{% extends 'blog/base2.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="posts-page">
+
+  <div class="posts-header">
+
+    <span class="posts-tag">COMMUNITY ZONE</span>
+
+    <h1>Community Posts</h1>
+
+    <p>
+      Share your best insults, react to others and join the chaos.
+    </p>
+
+    <a href="{% url 'post_new' %}" class="main-btn">
+      + Write a post
+    </a>
+
+  </div>
+
+  <div class="posts-grid">
+
+    {% for post in posts %}
+
+      <article class="post-card">
+
+        <div class="post-link">
+
+          <h2>
+  <a href="{% url 'post_detail' pk=post.pk %}" class="post-title-link">
+    {{ post.title }}
+  </a>
+</h2>
+
+          <p class="post-preview">
+            {{ post.text|truncatewords:22 }}
+          </p>
+
+          <div class="post-stats">
+
+            <span class="stat-pill">
+              ❤️ {{ post.likes.count }}
+            </span>
+
+            <span class="stat-pill">
+              💬 {{ post.comments.count }}
+            </span>
+
+          </div>
+
+        </div>
+
+      </article>
+
+    {% empty %}
+
+      <p class="empty-message">
+        No posts yet.
+      </p>
+
+    {% endfor %}
+
+  </div>
+
+</section>
+
+{% endblock %}
